@@ -1,15 +1,22 @@
-Happy Places - An app where u can save ur wanderLust 
+# Happy Places
 
-Check out the UI, suggestions will be appreciated
+An Android app in Kotlin for saving the places you have been: a photo, a description and the spot on the map.
 
-1st Activity
-![Screenshot (203)](https://github.com/khushi-sharma01/Happy-Places-/assets/104339604/1f8de664-fb93-4787-963c-43cf5f616eb3)
+## What it does
 
-Here You can Add the places
-![Screenshot (206)](https://github.com/khushi-sharma01/Happy-Places-/assets/104339604/1d2c79d6-e8ea-47e9-b867-873e2fa275ff)
+- Add a place: pick the location on a map, give it a title, a description and a date, and attach a photo from the camera or the gallery.
+- See every saved place in a list with its photo.
+- Open a place to read the details, update it or delete it.
+- Everything is stored on the device, so it works offline.
 
-You can Add a memory as a description about that image.
-![Screenshot (204)](https://github.com/khushi-sharma01/Happy-Places-/assets/104339604/8a515ea1-152e-4799-b986-4afa697cae94)
+## How it is built
 
-You can check the List of added places in this Activity
-![Screenshot (205)](https://github.com/khushi-sharma01/Happy-Places-/assets/104339604/8457ab57-66a7-46a8-b458-2f805822d423)
+- Kotlin, one activity per screen: MainActivity, AddHappyPlaceActivity, HappyPlaceDetailActivity and MapActivity.
+- Storage is a local SQLite database through `DatabaseHandler`, a `SQLiteOpenHelper` with add, list, update and delete.
+- Location comes from the fused location provider, and `GetAddressFromLatLng` turns coordinates into an address for the record.
+- Photos are copied into the app's own storage with a `ContextWrapper`, so the list still loads them if the original file moves.
+- Camera, storage and location permissions are requested at runtime, with a dialog explaining why.
+
+## Running it
+
+Open the project in Android Studio, let Gradle sync, and run on a device or emulator. The map screen needs Google Play services, so use an image that has them.
